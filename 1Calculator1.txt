@@ -1,0 +1,66 @@
+import java.util.*;
+
+
+public class Calculator1 {
+    public static void main(String[] arg){
+        Scanner sc = new Scanner(System.in);
+
+        double num1, num2, result = 0;
+        char op, choice;
+
+        do{
+            try{
+                System.out.println("Enter 1st no. ");
+                num1 = sc.nextDouble();
+
+                System.out.println("Enter Operator(+, -, *, /): ");
+                op = sc.next().charAt(0);
+
+                System.out.println("Enter 2nd No. ");
+                num2 = sc.nextDouble();
+
+                switch(op){
+                    case '+':
+                        result = num1 + num2;
+                        System.out.println("Result: "+result);
+                        break;
+
+                    case '-':
+                        result = num1 - num2;
+                        System.out.println("Result: "+result);
+                        break;
+
+                    case '*':
+                        result = num1 * num2;
+                        System.out.println("Result: "+result);
+                        break;
+
+                    case '/':
+                        if(num2 == 0){
+                            throw new ArithmeticException("Division by 0 is not possible");
+                        }
+                        result = num1 / num2;
+                        System.out.println("Result: "+result);
+                        break;
+
+                    default:
+                        System.out.println("Invalid Operation to perform");
+                }
+            }
+
+            catch(InputMismatchException e){
+                    System.out.println("Invalid no.");
+                    sc.nextLine();  //clear Invalid Input
+                }
+
+            catch(ArithmeticException e){
+                System.out.println("Arithmetic Error: "+e.getMessage());
+            }
+
+            System.out.println("Do u want to continue(y/n) ??");
+            choice = sc.next().charAt(0);
+        }while(choice == 'y' || choice == 'Y');
+        System.out.println("Calculator Close");
+        sc.close();
+    }
+}
